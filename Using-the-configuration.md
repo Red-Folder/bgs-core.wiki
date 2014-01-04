@@ -17,3 +17,10 @@ var config = {
 Calling any method from the HTML/ Javascript front-end will return the [Returned JSON] (Returned-JSON) - within which the configuration is a property.
 
 The configuration object is created by the Java [getConfig] (getConfig) method.  Within the method, relevant configuration values should be retrieved from persistent storage and returned as a Java JSONObject.
+
+***
+### Also see
+* [Returned JSON] (Returned-JSON)
+* [setConfiguration] (setConfiguration)
+* [getConfig] (getConfig)
+* [setConfig] (setConfig)
