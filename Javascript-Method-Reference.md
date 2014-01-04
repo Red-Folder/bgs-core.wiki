@@ -1,3 +1,5 @@
+The plugin provides various Javascript methods for you to use in your HTML/ Javascript front-end.
+
 ## [Returned JSON](Returned-JSON)
 All methods attempt to return the following data in both the success and failure callbacks
 
