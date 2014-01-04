@@ -69,7 +69,7 @@ protected JSONObject doWork() {
 		
    return result;	
 }
-``` 
+```
 
 The Plugman logic automatically adds the service into the Android Manifest (AndroidManifest.xml):
 
