@@ -11,7 +11,9 @@ The sample can be installed using the following command (this assumes you are fa
 You should be able to run this example.
 
 ## Java part explained
-The MyService.java provides the background service.  This class extends the com.red_folder.phonegap.plugin.backgroundservice.BackgroundService class.
+The src\com\red_folder\phonegap\plugin\backgroundservice\sample\MyService.java provides the background service.
+
+This class extends the com.red_folder.phonegap.plugin.backgroundservice.BackgroundService class.
 
 The class holds a property to store who it is we are saying hello to (note that in production code, this should be stored in a persistent store):
 
@@ -69,6 +71,34 @@ protected JSONObject doWork() {
 }
 ``` 
 
+The Plugman logic automatically adds the service into the Android Manifest (AndroidManifest.xml):
+
+```
+<service android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService">
+   <intent-filter>
+      <action android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService" />
+   </intent-filter>
+</service>
+```
+
 ## Javascript part explained
+The assets/www/plugins/com.red_folder.phonegap.plugin.backgroundservice.sample/www/myService.js provide the Javascript interface for the MyService background service.
+
+The core Javascript logic is provided by the background service core logic.  This file extends that for the specific background service.
+
+```
+var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
+
+var factory = require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+module.exports = factory.create(serviceName);
+```
+
+The Plugman logic automatically adds the plugin into the Cordova config (res/xml/config.xml):
+
+```
+<feature name="BackgroundServicePlugin">
+   <param name="android-package" value="com.red_folder.phonegap.plugin.backgroundservice.BackgroundServicePlugin" />
+</feature>
+```
 
 ## HTML part explained
