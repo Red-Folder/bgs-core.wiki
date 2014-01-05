@@ -64,3 +64,31 @@ protected void onTimerDisabled() {
 ```
 
 The only method we are going to use in this article is the [doWork] (doWork).  More information on the other Java methods can be found in the [Java Method Reference] (Java-Method-Reference).
+
+Within the [doWork] (doWork) we are going to simply print the Hello World - along with the current date and time to the logcat.  We will also make this message available to the HTML/ Javascript front-end via the result.  Amend the [doWork] (doWork) to the following:
+
+```
+@Override
+protected JSONObject doWork() {
+   JSONObject result = new JSONObject();
+		
+   try {
+      // Following three lines simply produce a text string with Hello World and the date & time (UK format)
+      SimpleDateFormat df = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss"); 
+      String now = df.format(new Date(System.currentTimeMillis())); 
+      String msg = "Hello World - its currently " + now;
+
+      // We output the message to the logcat
+      Log.d("MyService", msg);
+
+      // We also provide the same message in our JSON Result
+      result.put("Message", msg);
+   } catch (JSONException e) {
+      // In production code, you would have some exception handling here
+   }
+		
+   return result;	
+}
+```
+
+At this point you should be able to save and compile the class.
