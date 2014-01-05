@@ -1,0 +1,55 @@
+This article assumes you have worked through [Build your own Background Service] (Build-your-own-Background-Service) and now wish to package it as a plugin.
+
+Cordova expects Plugman format plugin - this is basically a collection of file (assets) and a plugin.xml to tell Plugman how to use those assets.
+
+In this article we will:
+
+* Build a folder structure for our plugin
+* Copy our java code into the structure
+* Create a Javascript wrapper for our service and add that to the structure
+* Amend our HTML page and copy that into the structure
+* Create the plugin.xml file
+
+## Steps
+
+### Step 1: Create the folder structure
+I create the following folder structure:
+
+```
+c:\
+   + MyService\
+      + src\
+      |   + android\
+      + www\
+```
+
+### Step 2: Copy in the java code
+Copy the MyService.java (created in [Build your own Background Service] (Build-your-own-Background-Service)) into c:\MyService\src\android
+
+### Step 3: Create the myService.js
+Create a file called myService.js in c:\MyService\www
+
+In this file add:
+
+```
+var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
+
+var factory = require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+module.exports = factory.create(serviceName);
+```
+
+Notice that this is very similar to the code in the deviceready block from the previous article.  We separate TODO 
+
+### Step 4: Copy in the HTML page
+
+### Step 5: Create the plugin.xml
+
+### Step 6: Test the plugin 
+
+
+## What next
+This example has shown us how to create a plugin within a local folder structure.  To make this plugin available to others it is an easy step to upload to github (using the same folder structure).  To install you would then simply do:
+
+`cordova plugin add https://github.com/YourRepo/MyService.git`
+
+I would encourage you to share your plugins with others.
