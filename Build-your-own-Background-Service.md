@@ -7,7 +7,19 @@ You will need Eclipse (or similar to perform the below).
 
 ## Steps
 
-### Step 1: Create your Background Service
+### Step 1: Add the bgs-core plugin
+The bgs-core plugin provides all the core logic for the background service we are going to create.  This is added to your project through the Cordova CLI:
+
+`cordova plugin add https://github.com/Red-Folder/bgs-core.git`
+
+This plugin will load the following into your project:
+
+* Java source file in src\com.red_folder.phonegap.plugin.backgroundservice (it will also load some aidl files which are required for inter-process communication)
+* backgroundservice.js which provides the core Javscript interface for the plugin
+* Add the background service plugin into res/xml/config.xml
+* Makes changes to your AndroidManifest.xml to enable boot start of the background service.  Note that you have to [registerForBootStart] (registerForBootStart) in your application to enable boot start.
+
+### Step 2: Create your Background Service
 The entire logic for your background service will be with a Java class.
 
 Start by creating a new Java class - for this example we will call it MyService.java.  Note at this point it is important to note the package of the class (first line) - the package plus the class name make the full qualified class name - this will be required later.  For my example, in keeping with the sample I provide, the package is com.red_folder.phonegap.plugin.backgroundservice.sample - thus making the full qualified class name:
@@ -92,3 +104,18 @@ protected JSONObject doWork() {
 ```
 
 At this point you should be able to save and compile the class.
+
+## Step 3: Register the service in the Android Manifest
+Edit the AndroidMainfest.xml, and add the following within the application node:
+
+```
+<service android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService">
+   <intent-filter>
+      <action android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService" />
+   </intent-filter>
+</service>
+```
+
+Notice the use of the fully qualified class name as discussed above.
+
+Save the AndroidManifest.xml
