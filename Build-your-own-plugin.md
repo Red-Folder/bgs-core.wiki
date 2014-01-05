@@ -58,6 +58,56 @@ Amend the MyService.html - change the deviceready block to:
 Again, like step 3, we are taking advantage of the plugin logic to encapsulate the Javascript logic for creating the service and adding it to the plugin list (see the js-module section in Step 5).
 
 ### Step 5: Create the plugin.xml
+Create plugin.xml within c:\MyService.  Add the following to the file:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="com.red_folder.phonegap.plugin.backgroundservice.sample"
+        version="0.1">
+
+   <name>Background Service Plugin - Sample Background Service</name>
+
+   <description>
+      Sample service to demonstrate the use of the Cordova Android Background Service
+   </description>
+
+   <license>MIT</license>
+
+   <engines>
+      <engine name="cordova" version=">=3.0.0"/>
+   </engines>
+
+   <!-- Load in the core background service -->
+   <dependency id="com.red_folder.phonegap.plugin.backgroundservice" url="https://github.com/Red-Folder/bgs-core.git"/>
+
+   <!-- android -->
+   <platform name="android">
+
+      <asset src="www/myService.html" target="myService.html" />
+
+      <js-module src="www/myService.js" name="MyService">
+         <clobbers target="cordova.plugins.myService" />
+      </js-module>
+
+      <config-file target="AndroidManifest.xml" parent="/manifest/application">
+         <service android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService">
+            <intent-filter>         
+               <action android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService"/> 
+            </intent-filter>     
+         </service>
+      </config-file>
+        
+      <source-file src="src/android/MyService.java" target-dir="src/com/red_folder/phonegap/plugin/backgroundservice/sample" />
+    
+   </platform>
+</plugin>
+```
+
+For a full description of the plugin.xml format see [TODO - add link to the Plugman link].
+
+The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include  
 
 ### Step 6: Test the plugin 
 
