@@ -13,7 +13,7 @@ In this article we will:
 ## Steps
 
 ### Step 1: Create the folder structure
-I create the following folder structure:
+Create the following folder structure:
 
 ```
 c:\
@@ -38,9 +38,24 @@ var factory = require('com.red_folder.phonegap.plugin.backgroundservice.Backgrou
 module.exports = factory.create(serviceName);
 ```
 
-Notice that this is very similar to the code in the deviceready block from the previous article.  We separate TODO 
+Notice that this is very similar to the code in the deviceready block from the previous article.  We separate this logic out into a separate js file so that we can take advantage of the plugin logic to add into the module list (see the js-module section in Step 5).
 
 ### Step 4: Copy in the HTML page
+Note that you may not want to include any HTML files in your production plugin.  We include it in this plugin (and the bgs-sample) to provide a demonstration of how to use the plugin.
+
+Copy your HTML file to c:\MyService\www (for this article I will assume it is called MyService.html).
+
+Amend the MyService.html - change the deviceready block to:
+
+```
+   document.addEventListener('deviceready', function() {
+      myService = cordova.plugins.myService;
+
+      getStatus();
+   }, true);
+```
+
+Again, like step 3, we are taking advantage of the plugin logic to encapsulate the Javascript logic for creating the service and adding it to the plugin list (see the js-module section in Step 5).
 
 ### Step 5: Create the plugin.xml
 
