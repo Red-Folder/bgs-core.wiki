@@ -155,4 +155,81 @@ The code in the deviceready block uses the bgs-core functionality to produce a J
 
 The rest of the code is a basic implementation at this stage to keep it simple.  We will add more code later.
 
-At this stage, you should now be able to build and compile your application.
+At this stage, you should now be able to build and compile your application.  If you run the application, you should get an alert box indicating that the background service is not running.
+
+## Step 5: Adding more code to the HTML/ Javascript front-end
+We will now expand the HTML/ Javascript front-end to:
+
+* Register a handler for updated - this will automatically display the most recent result to the HTML page
+* Start the service and enable it's timer to run every minute
+
+First, within your HTML add the following:
+
+`<div id="resultMessage">None yet</div>`
+
+This will be used to display the latest result.  This will be populated by the updateHandler - add this function to your script block:
+
+```
+function updateHandler(data) {
+   if (data.LatestResult != null) {
+      try {
+         var resultMessage = document.getElementById("resultMessage");
+         resultMessage.innerHTML = data.LatestResult.Message;
+      } catch (err) {
+      }
+   }
+}
+```
+
+This handler looks to see if we have a LatestResult (see [Returned JSON] (Returned-JSON)).  Then attempts the set the resultMessage div we just added to the LatestResult.Message.  We set the Message in step 2 within the [doWork] (doWork).
+
+Now add the following functions to your script block:
+
+```
+function go() {
+   myService.getStatus(function(r){startService(r)}, function(e){displayError(e)});
+};
+
+function startService(data) {
+   if (data.ServiceRunning) {
+      enableTimer(data);
+   } else {
+      myService.startService(function(r){enableTimer(r)}, function(e){displayError(e)});
+   }
+}
+
+function enableTimer(data) {
+   if (data.TimerEnabled) {
+      registerForUpdates(data);
+   } else {
+      myService.enableTimer(60000, function(r){registerForUpdates(r)}, function(e){displayError(e)});
+   }
+}
+
+function registerForUpdates(data) {
+   if (!data.RegisteredForUpdates) {
+      myService.registerForUpdates(function(r){updateHandler(r)}, function(e){handleError(e)});
+   }
+}
+
+```
+
+The above chains a number of the plugin Javascript methods together to:
+
+* Get current status of the plugin [getStatus] (getStatus)
+* Start the service if not already started [startService] (startService)
+* Enabled the service timer if not already enabled [enableTimer] (enableTimer)
+* Registers the updateHander (added above) to received the latest results [registerForUpdates] (registerForUpdates)
+
+For more on the Javascript methods see [Javascript Method Reference] (Javascript Method Reference).
+
+The application should now compile and run.  Every minute you should see the Hello World message in both the logcat and on the screen.
+
+## What next
+The above is a very primitive service, primarily to show the basics.  I would recommend reviewing the following to understand how to expand on it:
+
+* [Using the MyService Sample] (Using the MyService Sample)
+* [Javascript Method Reference] (Javascript Method Reference)
+* [Java Method Reference] (Java Method Reference)
+
+You may also want to convert your background service into a Plugman format plugin.  To convert the above background sample into a plugin see [Build your own Plugin] (Build your own Plugin)
