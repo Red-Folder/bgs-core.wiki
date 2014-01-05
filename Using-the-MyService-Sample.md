@@ -6,6 +6,7 @@ The sample can be installed using the following command (this assumes you are fa
 * cd hello
 * cordova platform add android
 * cordova plugin add https://github.com/Red-Folder/bgs-sample.git
+* Amend the hello\platforms\android\res\xml\config.xml, replace any existing content node with: `<content src="myService.html" />` (add the content node if not already present)
 * cordova build
 
 You should be able to run this example.
@@ -19,7 +20,7 @@ The class holds a property to store who it is we are saying hello to (note that 
 
 `private String mHelloTo = "World";`
 
-The class allows the mHelloTo be set via the setConfig:
+The class allows the mHelloTo be set via the [setConfig] (setConfig):
 
 ```
 @Override
@@ -33,7 +34,7 @@ protected void setConfig(JSONObject config) {
 } 
 ```
 
-The class allows the mHelloTo value to be provided to the HTML/ Javascript Front-end:
+The class allows the mHelloTo value to be provided to the HTML/ Javascript Front-end via [getConfig] (getConfig).  This configuration is made available to the HTML/ Javascript Front-End through the [Returned JSON] (Returned-JSON):
 
 ```
 @Override
@@ -49,7 +50,7 @@ protected JSONObject getConfig() {
 }
 ```
 
-The class provides the background service logic in the doWork:
+The class provides the background service logic in the [doWork] (doWork).  Notice that the [doWork] (doWork) is not only performing the logic required (in this case it simply prints a Hello World message to the logcat) it also produces a result JSONObject.  This result is made available to the HTML/ Javascript Front-End through the [Returned JSON] (Returned-JSON):
 
 ```
 @Override
