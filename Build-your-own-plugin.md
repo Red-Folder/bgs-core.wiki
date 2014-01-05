@@ -85,11 +85,13 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
    <!-- android -->
    <platform name="android">
 
-      <asset src="www/myService.html" target="myService.html" />
-
       <js-module src="www/myService.js" name="MyService">
          <clobbers target="cordova.plugins.myService" />
       </js-module>
+
+      <asset src="www/myService.html" target="myService.html" />
+
+      <source-file src="src/android/MyService.java" target-dir="src/com/red_folder/phonegap/plugin/backgroundservice/sample" />
 
       <config-file target="AndroidManifest.xml" parent="/manifest/application">
          <service android:name="com.red_folder.phonegap.plugin.backgroundservice.sample.MyService">
@@ -98,8 +100,6 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
             </intent-filter>     
          </service>
       </config-file>
-        
-      <source-file src="src/android/MyService.java" target-dir="src/com/red_folder/phonegap/plugin/backgroundservice/sample" />
     
    </platform>
 </plugin>
@@ -107,11 +107,31 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
 
 For a full description of the plugin.xml format see [Plugin Spec] (http://cordova.apache.org/docs/en/edge/plugin_ref_spec.md.html).
 
-The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include the commit version for the version of which you test your plugin against.  This will avoid updated to the bgs-core breaking your plugin.  It is obviously recommended to watch the bgs-core plugin repository for changes so that you can re-test your plugin and update as accordingly. To get the commit version, click on the copy icon on the of the bgs-core repository:
+The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include the commit version for the version of which you test your plugin against.  This will avoid updated to the bgs-core breaking your plugin.  It is obviously recommended to watch the bgs-core plugin repository for changes so that you can re-test your plugin and update as accordingly. To get the commit version, click on the copy icon on the top of the bgs-core repository.
 
+As this is an Android only plugin, I've included the rest of the config within a platform block.
+
+The js-mobule block tells the Plugman to use the MyService.js and to create it as cordova.plugins.myService.  Thus the changes we made above in steps 3 & 4.
+
+The asset block adds the MyService.html from www and puts into the asset/www directory of the target application.
+
+The source-file block copies in the java file.  Note that the target-dir needs to match the package of your class.
+
+The config-file block makes changes to the target projects AndroidManifest.xml and set up your class as a recognized service.  Note that this XML code uses the fully qualified name of the class.
+
+Save the plugin.xml.
 
 ### Step 6: Test the plugin 
+You should now be able to create a "clean" project and use your plugin.
 
+Use the following steps:
+
+* cordova create hello com.example.hello "HelloWorld"
+* cd hello
+* cordova platform add android
+* cordova plugin add c:\MyService
+* Amend the hello\platforms\android\res\xml\config.xml, replace any existing content node with: <content src="myService.html" /> (add the content node if not already present)
+* cordova build
 
 ## What next
 This example has shown us how to create a plugin within a local folder structure.  To make this plugin available to others it is an easy step to upload to github (using the same folder structure).  To install you would then simply do:
