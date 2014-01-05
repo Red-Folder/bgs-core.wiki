@@ -80,7 +80,7 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
    </engines>
 
    <!-- Load in the core background service -->
-   <dependency id="com.red_folder.phonegap.plugin.backgroundservice" url="https://github.com/Red-Folder/bgs-core.git"/>
+   <dependency id="com.red_folder.phonegap.plugin.backgroundservice" url="https://github.com/Red-Folder/bgs-core.git" commit="9d947a9f1858284b312ad1032de6af590b33fa37" />
 
    <!-- android -->
    <platform name="android">
@@ -105,9 +105,10 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
 </plugin>
 ```
 
-For a full description of the plugin.xml format see [TODO - add link to the Plugman link].
+For a full description of the plugin.xml format see [Plugin Spec] (http://cordova.apache.org/docs/en/edge/plugin_ref_spec.md.html).
 
-The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include  
+The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include the commit version for the version of which you test your plugin against.  This will avoid updated to the bgs-core breaking your plugin.  It is obviously recommended to watch the bgs-core plugin repository for changes so that you can re-test your plugin and update as accordingly. To get the commit version, click on the copy icon on the of the bgs-core repository:
+
 
 ### Step 6: Test the plugin 
 
