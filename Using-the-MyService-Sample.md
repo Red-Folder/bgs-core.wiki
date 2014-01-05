@@ -103,3 +103,57 @@ The Plugman logic automatically adds the plugin into the Cordova config (res/xml
 ```
 
 ## HTML part explained
+The Plugman logic automatically creates a reference to the MyService as cordova.plugins.myService.
+
+The HTML/ Javscript front-end (assets/www/myService.html) provides example code on how to use the background service.
+
+Firstly it sets up global variable to the cordova.plugins.myService (this is for convenience - you could just reference the cordova.plugins.myService anywhere I use myService):
+
+```
+var myService;
+        	
+document.addEventListener('deviceready', function() {
+   myService = cordova.plugins.myService;;
+   getStatus();
+}, true);
+```
+
+The above waits for the "deviceready" event before setting the myService variable.  This is because we need Cordova to start up correctly and build the cordova.plugins.myService before we can use it.  The code then calls the [getStatus] (getStatus) to retrieve the current status of the background service and update the screen options as appropriate.  Note that we do this first [getStatus] (getStatus) because the background service may already be running or configured from a previous run of the Hello World application.
+
+The rest of the HTML/ Javscript front-end should be fairly self documenting.  The front-end provides you with the ability to toggle on/ off most of the plugin options (start/ stop service, enable/ disable timer, etc) and should give you a good idea of most common jobs.  Note of course that in a production app you will likely chain a number of these methods together to just start the service running - in these cases please remember that the calls are asynchronous (in line with the whole of Cordova/ Phonegap) so you must call the subsequent method on the success callback.
+
+For example, in most cases where you want the service just to always be started, you will probably want something similar to:
+
+```
+var myService;
+        	
+document.addEventListener('deviceready', function() {
+   myService = cordova.plugins.myService;;
+   go();
+}, true);
+
+function go() {
+   myService.getStatus(function(r){startService(r)}, function(e){handleError(e)});
+};
+
+function startService(data) {
+   if (data.ServiceRunning) {
+      enableTimer(data);
+   } else {
+      myService.startService(function(r){enableTimer(r)}, function(e){handleError(e)});
+   }
+}
+
+function enableTimer(data) {
+   if (data.TimerEnabled) {
+      allDone();
+   } else {
+      myService.enableTimer(60000, function(r){allDone(r)}, function(e){handleError(e)});
+   }
+}
+
+function allDone() {
+   alert("Service now running");
+}
+
+```
