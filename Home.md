@@ -6,9 +6,9 @@ An example background service is provided in the https://github.com/Red-Folder/b
 ## Getting started
 To understand how to create your own background service it is advised that you read the following articles:
 
-* [Using the MyService Sample] (Using the MyService Sample)
-* [Build your own Background Service] (Build your own Background Service)
-* [Build your own plugin] (Build your own plugin)
+* [Using the MyService Sample] (Using-the-MyService-Sample)
+* [Build your own Background Service] (Build-your-own-Background-Service)
+* [Build your own plugin] (Build-your-own-plugin)
 
 ## Questions and Support
 If you have problems, then please log an issue against the bgs-core repository (https://github.com/Red-Folder/bgs-core/issues).
