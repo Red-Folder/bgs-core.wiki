@@ -119,3 +119,40 @@ Edit the AndroidMainfest.xml, and add the following within the application node:
 Notice the use of the fully qualified class name as discussed above.
 
 Save the AndroidManifest.xml
+
+## Step 4: Create your HTML/ Javascript front-end
+Either amend your existing index.html, or create a new html file (be sure to include the cordova.js reference).
+
+Within the file, add a script block with the following:
+
+```
+<script type="text/javascript" >
+   var myService;
+
+   document.addEventListener('deviceready', function() {
+      var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
+      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+      myService = factory.create(serviceName);
+
+      getStatus();
+   }, true);
+
+   function getStatus() {
+      myService.getStatus(function(r){displayResult(r)}, function(e){displayError(e)});
+   }
+
+   function displayResult(data) {
+      alert("Is service running: " + data.ServiceRunning);
+   }
+
+   function displayError(data) {
+      alert("We have an error");
+   }
+</script>
+```
+
+The code in the deviceready block uses the bgs-core functionality to produce a Javascript interface for our plugin.  Notice that I use the fully qualified class name in the serviceName.
+
+The rest of the code is a basic implementation at this stage to keep it simple.  We will add more code later.
+
+At this stage, you should now be able to build and compile your application.
