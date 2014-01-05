@@ -3,7 +3,7 @@ Before you start to build your own background service, I would advise that you r
 ## Prerequisites
 This article assumes you have a reasonable knowledge of Java and Javascript.
 
-You will need Eclipse (or similar to perform the below).
+You will need Eclipse (or similar) to perform the below.
 
 ## Steps
 
