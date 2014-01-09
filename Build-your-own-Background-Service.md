@@ -28,7 +28,7 @@ This plugin will load the following into your project:
 ### Step 2: Create your Background Service
 The entire logic for your background service will be with a Java class.
 
-Start by creating a new Java class - for this example we will call it MyService.java.  Note at this point it is important to note the package of the class (first line) - the package plus the class name make the full qualified class name - this will be required later.  For my example, in keeping with the sample I provide, the package is com.red_folder.phonegap.plugin.backgroundservice.sample - thus making the full qualified class name:
+Start by creating a new Java class - for this example we will call it MyService.java.  Note at this point it is important to note the package of the class (first line) - the package plus the class name make the fully qualified class name - this will be required later.  For my example, in keeping with the sample I provide, the package is com.red_folder.phonegap.plugin.backgroundservice.sample - thus making the full qualified class name:
 
 `com.red_folder.phonegap.plugin.backgroundservice.sample.MyService`
 
@@ -39,11 +39,12 @@ import com.red_folder.phonegap.plugin.backgroundservice.BackgroundService;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import android.util.Log;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 ```
 
-The first three imports are required for any background service you will want to develop.  The final two are to allow the production of a date & time format in our Hello World statement - thus are specific for this example and may not be required in your background service.
+The first three imports are required for any background service you will want to develop.  The final three are to allow the production of a date & time format in our Hello World statement - thus are specific for this example and may not be required in your background service.
 
 Next, amend the class statement to extend from BackgroundService.  This should read:
 
@@ -72,13 +73,6 @@ protected JSONObject initialiseLatestResult() {
    return null;
 }
 
-@Override
-protected void onTimerEnabled() {
-}
-
-@Override
-protected void onTimerDisabled() {
-}
 ```
 
 The only method we are going to use in this article is the [doWork] (doWork).  More information on the other Java methods can be found in the [Java Method Reference] (Java-Method-Reference).
@@ -229,6 +223,18 @@ The above chains a number of the plugin Javascript methods together to:
 
 For more on the Javascript methods see [Javascript Method Reference] (Javascript Method Reference).
 
+Now amend the deviceready block to call go() instead of getStatus().
+
+```
+   document.addEventListener('deviceready', function() {
+      var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
+      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+      myService = factory.create(serviceName);
+
+      go();
+   }, true);
+
+```
 The application should now compile and run.  Every minute you should see the Hello World message in both the logcat and on the screen.
 
 ## What next
