@@ -23,3 +23,6 @@ Method that allows you to provide logic when the background service is paused.
 
 ## [onPauseComplete] (onPauseComplete)
 Method that allows you to provide logic when the background service has completed any pause.
+
+## [runOnce-Java] (runOnce)
+Method that allows you to call the [doWork] (doWork) manually without the need for the timer.
