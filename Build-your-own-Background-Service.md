@@ -5,6 +5,12 @@ This article assumes you have a reasonable knowledge of Java and Javascript.
 
 You will need Eclipse (or similar) to perform the below.
 
+If not adding to an existing project then create on (based on [Cordova Android Getting Started] (http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
+
+* cordova create hello com.example.hello "HelloWorld"
+* cd hello
+* cordova platform add android
+
 ## Steps
 
 ### Step 1: Add the bgs-core plugin
