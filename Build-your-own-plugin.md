@@ -130,7 +130,7 @@ Use the following steps:
 * cd hello
 * cordova platform add android
 * cordova plugin add c:\MyService
-* Amend the hello\platforms\android\res\xml\config.xml, replace any existing content node with: <content src="myService.html" /> (add the content node if not already present)
+* Amend the hello\www\config.xml, replace any existing content node with: `<content src="myService.html" />` (add the content node if not already present)
 * cordova build
 
 ## What next
