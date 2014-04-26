@@ -228,7 +228,7 @@ Now amend the deviceready block to call go() instead of getStatus().
 ```
    document.addEventListener('deviceready', function() {
       var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
-      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService');
       myService = factory.create(serviceName);
 
       go();
