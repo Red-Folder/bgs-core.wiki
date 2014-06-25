@@ -15,7 +15,7 @@ Method will enable the timer on the background service.
 ## [disableTimer] (disableTimer)
 Method will disable the timer on the background service.
 
-## [setConfiguration] (setConfiguration)
+## [setConfiguration] (setConfiguration) - this work?
 Method will enable the passing of configuration details from the HTML/ Javascript front-end to the background service.
 
 ## [registerForBootStart] (registerForBootStart)
