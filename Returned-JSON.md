@@ -8,6 +8,6 @@ Following returned in the JSONObject:
 * Boolean TimerEnabled - True if the Timer is enabled
 * Boolean RegisteredForBootStart - True if the Service is registered for boot start
 * JSONObject Configuration - A JSONObject of the configuration of the service (contents dependant on the service)
-* JSONObject LastestResult - A JSONObject of the last result of the service (contents dependant on the service)
+* JSONObject LatestResult - A JSONObject of the last result of the service (contents dependant on the service)
 * int TimerMilliseconds - Milliseconds used by the background service if Timer enabled
 * Boolean RegisteredForUpdates - True if the Service is registered to send updates to the front-end
