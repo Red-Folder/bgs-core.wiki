@@ -6,7 +6,7 @@ The sample can be installed using the following command (this assumes you are fa
 * cd hello
 * cordova platform add android
 * cordova plugin add https://github.com/Red-Folder/bgs-sample.git
-* Amend the hello\www\config.xml, replace any existing content node with: `<content src="myService.html" />` (add the content node if not already present)
+* Amend the `hello/config.xml`, replace any existing content node with: `<content src="myService.html" />` (add the content node if not already present)
 * cordova build
 
 You should be able to run this example.
