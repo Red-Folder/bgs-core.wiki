@@ -65,7 +65,7 @@ protected JSONObject getConfig() {
 
 @Override
 protected void setConfig(JSONObject config) {
-   return null;
+
 }     
 
 @Override
