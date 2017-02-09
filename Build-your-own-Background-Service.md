@@ -131,7 +131,7 @@ Within the file, add a script block with the following:
 
    document.addEventListener('deviceready', function() {
       var serviceName = 'com.red_folder.phonegap.plugin.backgroundservice.sample.MyService';
-      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService')
+      var factory = cordova.require('com.red_folder.phonegap.plugin.backgroundservice.BackgroundService');
       myService = factory.create(serviceName);
 
       getStatus();
