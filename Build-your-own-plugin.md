@@ -1,4 +1,4 @@
-This article assumes you have worked through [Build your own Background Service] (Build-your-own-Background-Service) and now wish to package it as a plugin.
+This article assumes you have worked through [Build your own Background Service](Build-your-own-Background-Service) and now wish to package it as a plugin.
 
 Cordova expects Plugman format plugin - this is basically a collection of file (assets) and a plugin.xml to tell Plugman how to use those assets.
 
@@ -24,7 +24,7 @@ c:\
 ```
 
 ### Step 2: Copy in the java code
-Copy the MyService.java (created in [Build your own Background Service] (Build-your-own-Background-Service)) into c:\MyService\src\android
+Copy the MyService.java (created in [Build your own Background Service](Build-your-own-Background-Service)) into c:\MyService\src\android
 
 ### Step 3: Create the myService.js
 Create a file called myService.js in c:\MyService\www
@@ -105,7 +105,7 @@ Create plugin.xml within c:\MyService.  Add the following to the file:
 </plugin>
 ```
 
-For a full description of the plugin.xml format see [Plugin Spec] (http://cordova.apache.org/docs/en/edge/plugin_ref_spec.md.html).
+For a full description of the plugin.xml format see [Plugin Spec](http://cordova.apache.org/docs/en/edge/plugin_ref_spec.md.html).
 
 The dependency node tells Plugman that this plugin requires the bgs-core.  It is recommended that you include the commit version for the version of which you test your plugin against.  This will avoid updated to the bgs-core breaking your plugin.  It is obviously recommended to watch the bgs-core plugin repository for changes so that you can re-test your plugin and update as accordingly. To get the commit version, click on the copy icon on the top of the bgs-core repository.
 
