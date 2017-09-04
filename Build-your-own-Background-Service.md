@@ -1,11 +1,11 @@
-Before you start to build your own background service, I would advise that you review [Using the MyService Sample] (Using-the-MyService-Sample).  This takes you through a sample background service I have already produced and should provide a reasonable template to begin your own work.
+Before you start to build your own background service, I would advise that you review [Using the MyService Sample](Using-the-MyService-Sample).  This takes you through a sample background service I have already produced and should provide a reasonable template to begin your own work.
 
 ## Prerequisites
 This article assumes you have a reasonable knowledge of Java and Javascript.
 
 You will need Eclipse (or similar) to perform the below.
 
-If not adding to an existing project then create on (based on [Cordova Android Getting Started] (http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
+If not adding to an existing project then create on (based on [Cordova Android Getting Started](http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
 
 * cordova create hello com.example.hello "HelloWorld"
 * cd hello
@@ -23,7 +23,7 @@ This plugin will load the following into your project:
 * Java source file in src\com.red_folder.phonegap.plugin.backgroundservice (it will also load some aidl files which are required for inter-process communication)
 * backgroundservice.js which provides the core Javscript interface for the plugin
 * Add the background service plugin into res/xml/config.xml
-* Makes changes to your AndroidManifest.xml to enable boot start of the background service.  Note that you have to [registerForBootStart] (registerForBootStart) in your application to enable boot start.
+* Makes changes to your AndroidManifest.xml to enable boot start of the background service.  Note that you have to [registerForBootStart](registerForBootStart) in your application to enable boot start.
 
 ### Step 2: Create your Background Service
 The entire logic for your background service will be with a Java class.
@@ -75,9 +75,9 @@ protected JSONObject initialiseLatestResult() {
 
 ```
 
-The only method we are going to use in this article is the [doWork] (doWork).  More information on the other Java methods can be found in the [Java Method Reference] (Java-Method-Reference).
+The only method we are going to use in this article is the [doWork](doWork).  More information on the other Java methods can be found in the [Java Method Reference](Java-Method-Reference).
 
-Within the [doWork] (doWork) we are going to simply print the Hello World - along with the current date and time to the logcat.  We will also make this message available to the HTML/ Javascript front-end via the result.  Amend the [doWork] (doWork) to the following:
+Within the [doWork](doWork) we are going to simply print the Hello World - along with the current date and time to the logcat.  We will also make this message available to the HTML/ Javascript front-end via the result.  Amend the [doWork](doWork) to the following:
 
 ```
 @Override
@@ -181,7 +181,7 @@ function updateHandler(data) {
 }
 ```
 
-This handler looks to see if we have a LatestResult (see [Returned JSON] (Returned-JSON)).  Then attempts the set the resultMessage div we just added to the LatestResult.Message.  We set the Message in step 2 within the [doWork] (doWork).
+This handler looks to see if we have a LatestResult (see [Returned JSON](Returned-JSON)).  Then attempts the set the resultMessage div we just added to the LatestResult.Message.  We set the Message in step 2 within the [doWork](doWork).
 
 Now add the following functions to your script block:
 
@@ -216,12 +216,12 @@ function registerForUpdates(data) {
 
 The above chains a number of the plugin Javascript methods together to:
 
-* Get current status of the plugin [getStatus] (getStatus)
-* Start the service if not already started [startService] (startService)
-* Enabled the service timer if not already enabled [enableTimer] (enableTimer)
-* Registers the updateHander (added above) to received the latest results [registerForUpdates] (registerForUpdates)
+* Get current status of the plugin [getStatus](getStatus)
+* Start the service if not already started [startService](startService)
+* Enabled the service timer if not already enabled [enableTimer](enableTimer)
+* Registers the updateHander (added above) to received the latest results [registerForUpdates](registerForUpdates)
 
-For more on the Javascript methods see [Javascript Method Reference] (Javascript Method Reference).
+For more on the Javascript methods see [Javascript Method Reference](Javascript Method Reference).
 
 Now amend the deviceready block to call go() instead of getStatus().
 
@@ -240,8 +240,8 @@ The application should now compile and run.  Every minute you should see the Hel
 ## What next
 The above is a very primitive service, primarily to show the basics.  I would recommend reviewing the following to understand how to expand on it:
 
-* [Using the MyService Sample] (Using the MyService Sample)
-* [Javascript Method Reference] (Javascript Method Reference)
-* [Java Method Reference] (Java Method Reference)
+* [Using the MyService Sample](Using the MyService Sample)
+* [Javascript Method Reference](Javascript Method Reference)
+* [Java Method Reference](Java Method Reference)
 
-You may also want to convert your background service into a Plugman format plugin.  To convert the above background sample into a plugin see [Build your own Plugin] (Build your own Plugin)
+You may also want to convert your background service into a Plugman format plugin.  To convert the above background sample into a plugin see [Build your own Plugin](Build your own Plugin)
