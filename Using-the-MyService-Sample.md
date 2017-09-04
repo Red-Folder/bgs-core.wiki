@@ -1,6 +1,6 @@
 To demonstrate the use of the background service, I provide the MyService plugin sample.
 
-The sample can be installed using the following command (this assumes you are familiar with the [Cordova Android Getting Started] (http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
+The sample can be installed using the following command (this assumes you are familiar with the [Cordova Android Getting Started](http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
 
 * cordova create hello com.example.hello "HelloWorld"
 * cd hello
@@ -20,7 +20,7 @@ The class holds a property to store who it is we are saying hello to (note that 
 
 `private String mHelloTo = "World";`
 
-The class allows the mHelloTo be set via the [setConfig] (setConfig):
+The class allows the mHelloTo be set via the [setConfig](setConfig):
 
 ```
 @Override
@@ -34,7 +34,7 @@ protected void setConfig(JSONObject config) {
 } 
 ```
 
-The class allows the mHelloTo value to be provided to the HTML/ Javascript Front-end via [getConfig] (getConfig).  This configuration is made available to the HTML/ Javascript Front-End through the [Returned JSON] (Returned-JSON):
+The class allows the mHelloTo value to be provided to the HTML/ Javascript Front-end via [getConfig](getConfig).  This configuration is made available to the HTML/ Javascript Front-End through the [Returned JSON](Returned-JSON):
 
 ```
 @Override
@@ -50,7 +50,7 @@ protected JSONObject getConfig() {
 }
 ```
 
-The class provides the background service logic in the [doWork] (doWork).  Notice that the [doWork] (doWork) is not only performing the logic required (in this case it simply prints a Hello World message to the logcat) it also produces a result JSONObject.  This result is made available to the HTML/ Javascript Front-End through the [Returned JSON] (Returned-JSON):
+The class provides the background service logic in the [doWork](doWork).  Notice that the [doWork](doWork) is not only performing the logic required (in this case it simply prints a Hello World message to the logcat) it also produces a result JSONObject.  This result is made available to the HTML/ Javascript Front-End through the [Returned JSON](Returned-JSON):
 
 ```
 @Override
@@ -118,7 +118,7 @@ document.addEventListener('deviceready', function() {
 }, true);
 ```
 
-The above waits for the "deviceready" event before setting the myService variable.  This is because we need Cordova to start up correctly and build the cordova.plugins.myService before we can use it.  The code then calls the [getStatus] (getStatus) to retrieve the current status of the background service and update the screen options as appropriate.  Note that we do this first [getStatus] (getStatus) because the background service may already be running or configured from a previous run of the Hello World application.
+The above waits for the "deviceready" event before setting the myService variable.  This is because we need Cordova to start up correctly and build the cordova.plugins.myService before we can use it.  The code then calls the [getStatus] (getStatus) to retrieve the current status of the background service and update the screen options as appropriate.  Note that we do this first [getStatus](getStatus) because the background service may already be running or configured from a previous run of the Hello World application.
 
 The rest of the HTML/ Javscript front-end should be fairly self documenting.  The front-end provides you with the ability to toggle on/ off most of the plugin options (start/ stop service, enable/ disable timer, etc) and should give you a good idea of most common jobs.  Note of course that in a production app you will likely chain a number of these methods together to just start the service running - in these cases please remember that the calls are asynchronous (in line with the whole of Cordova/ Phonegap) so you must call the subsequent method on the success callback.
 
