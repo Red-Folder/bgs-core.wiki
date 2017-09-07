@@ -2,12 +2,12 @@ To demonstrate the use of the background service, I provide the MyService plugin
 
 The sample can be installed using the following command (this assumes you are familiar with the [Cordova Android Getting Started](http://docs.phonegap.com/en/3.3.0/guide_platforms_android_index.md.html#Android%20Platform%20Guide)):
 
-* cordova create hello com.example.hello "HelloWorld"
-* cd hello
-* cordova platform add android
-* cordova plugin add https://github.com/Red-Folder/bgs-sample.git
-* Amend the `hello/config.xml`, replace any existing content node with: `<content src="myService.html" />` (add the content node if not already present)
-* cordova build
+* `cordova create hello com.example.hello "HelloWorld"`
+* `cd hello`
+* `cordova platform add android`
+* `cordova plugin add https://github.com/Red-Folder/bgs-sample.git`
+* Amend the `hello/config.xml`, replace any existing `<content>` node with: `<content src="myService.html" />` (add the content node if not already present)
+* `cordova build`
 
 You should be able to run this example.
 
